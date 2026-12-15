@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* الوضع الفاتح: بيج */
+    --background: #f5f1e6;
+    --foreground: #14532d;
+  }
+
+  .dark {
+    /* الوضع الليلي: أسود أنيق (Zinc 950) */
+    --background: #121212; /* هذا لون "Material Dark" مريح للعين */
+    --foreground: #ededed;
+  }
+}
+
+body {
+  @apply bg-background text-foreground transition-colors duration-300;
+  /* خلفية منقطة */
+  background-image: radial-gradient(rgba(20, 83, 45, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark body {
+  /* في الوضع الليلي، النقاط تكون رمادية خافتة جداً */
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
